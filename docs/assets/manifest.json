@@ -1,0 +1,56 @@
+{
+  "generated_at": "2026-12-23T12:10:25.482Z",
+  "source": "ui/index.html rendered in headless Chromium (Playwright) on GitHub Actions ubuntu-latest; demo.gif encoded from a real Playwright video recording via ffmpeg",
+  "browser": "chromium (playwright) 161.0.8219.4",
+  "still_viewport": {
+    "width": 1440,
+    "height": 900,
+    "deviceScaleFactor": 2
+  },
+  "demo_viewport": {
+    "width": 1280,
+    "height": 720,
+    "deviceScaleFactor": 1
+  },
+  "canvas": {
+    "width": 1476,
+    "height": 2202
+  },
+  "files": [
+    {
+      "name": "docs/assets/01-stage-ko.png",
+      "bytes": 152362,
+      "sha256": "777afd9bd6b69c93fc2f89f859d3d78296e1dcba46247c7ef5de8b3ac12b0db0"
+    },
+    {
+      "name": "docs/assets/01-stage-en.png",
+      "bytes": 172516,
+      "sha256": "4faa0fe27f284fe79679f3f8a93bba3abc7a99b182aefceef3247077943bd311"
+    },
+    {
+      "name": "docs/assets/02-baselines-scatter.png",
+      "bytes": 428872,
+      "sha256": "67732e9c20b30a1cd1fac5075fa3108327552389d630ede268cda54bd147df0d"
+    },
+    {
+      "name": "docs/assets/03-baselines-bar.png",
+      "bytes": 423512,
+      "sha256": "92ff1e0d66b8b7edf3bc56922e2a1c5eebd0765760babf35b0df897a3cf96c48"
+    },
+    {
+      "name": "docs/assets/04-baselines-rank.png",
+      "bytes": 995919,
+      "sha256": "a021492b409cbb17233659bfb4582a4d02fc5e1afd786e23d40d34e6cfa09dbb"
+    },
+    {
+      "name": "docs/assets/05-verify-modal.png",
+      "bytes": 298123,
+      "sha256": "1c2501fd925fb2ee6300dde5e378b4f038e2c1f4b5bfdea27f0b016a488e9baa"
+    },
+    {
+      "name": "docs/assets/demo.gif",
+      "bytes": 2377203,
+      "sha256": "64f3c6fbf517ae016ee6d42dc8bf7fde6ac77b348969b24a38c16cecfe6a0580"
+    }
+  ]
+}

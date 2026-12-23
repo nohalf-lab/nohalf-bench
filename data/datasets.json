@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.2.0",
+  "datasets": [
+    {
+      "id": "aa_v51",
+      "name": "AA Intelligence Index v5.1",
+      "category": "공식 기준표 · 열람 전용",
+      "desc": "Artificial Analysis Intelligence Index v5.1 (2026-12-18~21 공개) 34종 공식 점수 기준표 · 로컬 측정 대상 아님(열람 전용)",
+      "source": "AA Intelligence Index v5.1 (2026-12-18~21)",
+      "runnable": false,
+      "sha256": null
+    },
+    {
+      "id": "sample_eval",
+      "name": "NOHALF Sample Eval · 10문항",
+      "category": "로컬 실측 (측정 가능)",
+      "desc": "로컬 OpenAI 호환 엔드포인트 실측용 10문항 오프라인 샘플 세트 (SHA-256 봉인)",
+      "local_path": "data/sample_eval.json",
+      "runnable": true,
+      "item_count": 10,
+      "sha256": "6ea904a664fbdf40f3dbe569ea92dcc7955479962503a8d97ac3ebb9edb53747"
+    }
+  ]
+}

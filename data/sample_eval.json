@@ -1,0 +1,68 @@
+{
+  "id": "sample_eval",
+  "name": "NOHALF Sample Eval · 10문항",
+  "version": "1.0.0",
+  "items": [
+    {
+      "id": "q01",
+      "domain": "Math",
+      "prompt": "Compute 17 * 23 + 19. Answer with the integer only.",
+      "expected": "410"
+    },
+    {
+      "id": "q02",
+      "domain": "Logic",
+      "prompt": "If all Bloops are Razzies and all Razzies are Lazzies, are all Bloops necessarily Lazzies? Answer Yes or No.",
+      "expected": "Yes"
+    },
+    {
+      "id": "q03",
+      "domain": "Code",
+      "prompt": "What does Python `len({1, 1, 2, 3})` evaluate to? Answer with the integer only.",
+      "expected": "3"
+    },
+    {
+      "id": "q04",
+      "domain": "Terminal",
+      "prompt": "Which POSIX command prints the current working directory? Answer with the command name only.",
+      "expected": "pwd"
+    },
+    {
+      "id": "q05",
+      "domain": "Security",
+      "prompt": "Which HTTP response header prevents MIME-type sniffing when set to `nosniff`? Answer with the header name only.",
+      "expected": "X-Content-Type-Options"
+    },
+    {
+      "id": "q06",
+      "domain": "Physics",
+      "prompt": "What is the SI unit of electrical resistance? Answer with one word.",
+      "expected": "Ohm"
+    },
+    {
+      "id": "q07",
+      "domain": "Chem",
+      "prompt": "What is the chemical symbol for Tungsten? Answer with the symbol only.",
+      "expected": "W"
+    },
+    {
+      "id": "q08",
+      "domain": "Korean",
+      "prompt": "한글 자음 중 'ㄱ'의 이름은 무엇입니까? 한 단어로 답하세요.",
+      "expected": "기역"
+    },
+    {
+      "id": "q09",
+      "domain": "JSON",
+      "prompt": "Extract the value of key `k` from `{\"a\":1,\"k\":42}`. Answer with the integer only.",
+      "expected": "42"
+    },
+    {
+      "id": "q10",
+      "domain": "Math",
+      "prompt": "What is the derivative of x^3 at x = 2? Answer with the integer only.",
+      "expected": "12"
+    }
+  ],
+  "description": "10-prompt offline local sanity set (Math / Logic / Code / Terminal / Security / Physics / Chem / Korean / JSON)"
+}

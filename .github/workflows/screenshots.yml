@@ -1,0 +1,49 @@
+name: Screenshots NOHALF BENCH
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  screenshots:
+    name: Real-browser screenshots + demo GIF (ubuntu-latest, Chromium)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install CJK fonts (accurate ko / ja / zh glyphs) and ffmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-cjk ffmpeg
+      - name: Install Playwright Chromium
+        run: |
+          npm install --no-save playwright@1.66.1
+          npx playwright install --with-deps chromium
+      - name: Capture docs/assets/*.png and docs/assets/demo.gif from a real browser
+        run: node scripts/screenshots.mjs
+      - name: Upload screenshots artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: nohalf-bench-screenshots
+          path: docs/assets/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Commit docs/assets back to main (if changed)
+        if: github.ref == 'refs/heads/main'
+        run: |
+          if [ -n "$(git status --porcelain docs/assets)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add docs/assets
+            git commit -m "docs: update real-browser screenshots and demo GIF"
+            git pull --rebase origin main
+            git push || (git pull --rebase origin main && git push)
+          else
+            echo "docs/assets unchanged"
+          fi

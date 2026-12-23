@@ -1,0 +1,154 @@
+name: Check NOHALF BENCH
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  data-and-ui-integrity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify 34-model baselines, dataset sync, UI catalog sync & SHA-256
+        run: |
+          python3 - << 'EOF'
+          import hashlib, json, pathlib, re
+
+          root = pathlib.Path(".")
+          b = json.loads((root / "data/baselines.json").read_text(encoding="utf-8"))
+          models = b["models"]
+          assert len(models) == 34, f"Expected 34 baselines, got {len(models)}"
+          assert sum(1 for m in models if m["tier"] == "cloud") == 17
+          assert sum(1 for m in models if m["tier"] == "open") == 17
+          bm = {m["id"]: m for m in models}
+
+          # sample_eval.json <-> datasets.json SHA-256
+          sample_bytes = (root / "data/sample_eval.json").read_bytes()
+          actual_sha = hashlib.sha256(sample_bytes).hexdigest()
+          sample = json.loads(sample_bytes.decode("utf-8"))
+          assert sample["id"] == "sample_eval", "sample_eval.json id must be sample_eval"
+          assert len(sample["items"]) == 10, "sample_eval.json must contain 10 prompts"
+
+          ds = json.loads((root / "data/datasets.json").read_text(encoding="utf-8"))
+          ds_ids = [d["id"] for d in ds["datasets"]]
+          assert ds_ids == ["aa_v51", "sample_eval"], f"datasets.json ids: {ds_ids}"
+          d_aa, d_sample = ds["datasets"]
+          assert d_aa.get("runnable") is False and d_aa.get("sha256") is None
+          assert d_sample.get("runnable") is True
+          assert d_sample["sha256"] == actual_sha, "datasets.json SHA-256 mismatch"
+
+          ui = (root / "ui/index.html").read_text(encoding="utf-8")
+          assert actual_sha in ui, "ui/index.html SAMPLE_EVAL_SHA256 mismatch"
+
+          # UI DATASETS must mirror datasets.json exactly (ids, names, categories, desc, runnable)
+          m_ds = re.search(r'const DATASETS = (\[.*?\]);\n', ui, re.S)
+          assert m_ds, "DATASETS block not found in ui/index.html"
+          ui_ds = json.loads(m_ds.group(1))
+          ui_ds = [d for d in ui_ds if isinstance(d, dict)]
+          assert [d["id"] for d in ui_ds] == ds_ids, "UI DATASETS ids differ from datasets.json"
+          for d_file, d_ui in zip(ds["datasets"], ui_ds):
+              for k in ("name", "category", "desc"):
+                  assert d_file[k] == d_ui[k], f"dataset field mismatch {d_file['id']}.{k}"
+              assert bool(d_file["runnable"]) == bool(d_ui["runnable"]), f"runnable mismatch {d_file['id']}"
+          for banned in ("mmlu_pro", "gpqa_diamond", "livecodebench", "terminal_bench", "local_speed"):
+              assert banned not in ui, f"unimplemented dataset id still present in UI: {banned}"
+
+          # MODEL_CATALOG <-> baselines.json full consistency
+          m_cat = re.search(r'const MODEL_CATALOG = (\[.*?\]);\n', ui, re.S)
+          assert m_cat, "MODEL_CATALOG not found"
+          cat = json.loads(m_cat.group(1))
+          assert len(cat) == 34
+          assert sum(1 for x in cat if x["tier"] == "cloud") == 17
+          assert sum(1 for x in cat if x["tier"] == "open") == 17
+          assert sum(1 for x in cat if isinstance(x["inCost"], (int, float))) >= 15
+          for c in cat:
+              base = bm[c["id"]]
+              assert "curve" not in c, f"fabricated curve field present in catalog: {c['id']}"
+              assert set(c["scores"].keys()) == {"aa_v51", "sample_eval"}, c["id"]
+              assert c["scores"]["sample_eval"] is None, f"catalog sample_eval must be null: {c['id']}"
+              assert c["name"] == base["name"], (c["id"], c["name"], base["name"])
+              assert c["tag"] == base["provider"], (c["id"], c["tag"], base["provider"])
+              assert c["scores"]["aa_v51"] == base["score_overall"], (c["id"], c["scores"]["aa_v51"], base["score_overall"])
+              assert c["speed"] == base["tps"], (c["id"], c["speed"], base["tps"])
+              assert c["inCost"] == base["in_cost"] and c["outCost"] == base["out_cost"], c["id"]
+              assert c["context"] == base["context"], (c["id"], c["context"], base["context"])
+
+          m_rec = re.search(r'const RECOMMENDED_DEFAULT_IDS = (\[.*?\]);', ui, re.S)
+          rec = json.loads(m_rec.group(1))
+          cat_ids = {x["id"] for x in cat}
+          assert all(r in cat_ids for r in rec), "RECOMMENDED_DEFAULT_IDS mismatch"
+
+          # Zero-Lie guards on the UI source
+          for banned in ("74.5", "73.0", "m.scores.aa_v51 = sc", "scores.aa_v51 = sc"):
+              assert banned not in ui, f"fabricated fallback present in UI: {banned}"
+
+          print("All data & UI invariants verified OK!")
+          EOF
+
+      - name: Validate community-runs receipts
+        run: |
+          python3 - << 'EOF'
+          import hashlib, json, pathlib
+
+          def canonical(r):
+              ttft = "-" if r.get("avg_ttft_ms") is None else f"{float(r['avg_ttft_ms']):.1f}"
+              mode = (r.get("metric_mode") or "sse_decode").strip() or "sse_decode"
+              return ("v1|{}|{}|{}|{}|{}|{}|{}|{:.1f}|{:.1f}|{}|{}|{}").format(
+                  r["timestamp_utc"], r["model_name"], r["dataset_id"], r["dataset_sha256"],
+                  r.get("model_sha256") or "-", r.get("lora_commitment") or "-", r["merkle_root"],
+                  float(r["score_pct"]), float(r["avg_tps"]), ttft, int(r["sample_count"]), mode)
+
+          files = sorted(p for p in pathlib.Path("community-runs").rglob("*.json"))
+          for p in files:
+              r = json.loads(p.read_text(encoding="utf-8"))
+              assert r.get("receipt_version") == 1, f"{p}: receipt_version"
+              for k in ("timestamp_utc", "model_name", "dataset_id", "dataset_sha256", "merkle_root", "receipt_hash"):
+                  assert isinstance(r.get(k), str) and r[k], f"{p}: missing {k}"
+              assert isinstance(r.get("score_pct"), (int, float)) and isinstance(r.get("avg_tps"), (int, float))
+              assert r.get("avg_ttft_ms") is None or isinstance(r.get("avg_ttft_ms"), (int, float))
+              assert isinstance(r.get("sample_count"), int)
+              assert len(r["receipt_hash"]) == 64, f"{p}: receipt_hash length"
+              computed = hashlib.sha256(canonical(r).encode("utf-8")).hexdigest()
+              assert computed == r["receipt_hash"], f"{p}: receipt_hash mismatch"
+              print(f"receipt OK: {p}")
+          print(f"community-runs validated: {len(files)} receipt(s)")
+          EOF
+
+  rust-check:
+    name: Rust cargo test & check (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install system deps for Tauri v2 (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev libayatana-appindicator3-dev librsvg2-dev patchelf
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Run cargo test & check
+        working-directory: src-tauri
+        run: |
+          cargo test
+          cargo check
+
+  browser-smoke:
+    name: Cross-browser smoke (Chromium / Firefox / WebKit)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Playwright browsers
+        run: |
+          npm install --no-save playwright@1.66.1
+          npx playwright install --with-deps chromium firefox webkit
+      - name: Load ui/index.html in Chromium, Firefox and WebKit
+        run: node scripts/browser-smoke.mjs
