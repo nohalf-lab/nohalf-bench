@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T16:47:29.274Z",
+  "generated_at": "2026-12-24T17:00:50.882Z",
   "source": "ui/index.html rendered in headless Chromium (Playwright) on GitHub Actions ubuntu-latest; demo.gif encoded from a real Playwright video recording via ffmpeg",
   "browser": "chromium (playwright) 161.0.8219.4",
   "still_viewport": {
@@ -49,8 +49,8 @@
     },
     {
       "name": "docs/assets/demo.gif",
-      "bytes": 2348832,
-      "sha256": "c551e9be86b2feebcbc26815d45bea882fa2247ada4eca1bf3184215bd468030"
+      "bytes": 2294409,
+      "sha256": "535aa518ab5acabd3cbdd2a2a14bdd9a2f931d42cc7d5e876f36e1f27328f80d"
     }
   ]
 }
