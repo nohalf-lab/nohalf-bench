@@ -87,8 +87,8 @@ Executed locally on the Linux build container for this v0.1.0 snapshot (2026-12-
 | Adversarial jsdom re-audit | full desktop (Tauri-stub) + browser-mode flow + v2 regressions (123 assertions: malicious Import JSON XSS, receipt v2, WCAG contrast, mobile topbar, i18n) | **123 / 123 PASS**, 0 runtime errors |
 | Multilang UI check (jsdom) | language switch ko/en/ja/zh/es/fr/de — titles, placeholders, chart title, modals | **76 / 76 PASS** |
 | CI data / Zero-Lie invariants | the two Python blocks of `.github/workflows/check.yml` run verbatim | **PASS** (34 = 17 + 17 baselines; datasets ↔ UI sync; catalog ↔ baselines; Zero-Lie guards; 0 community receipts) |
-| Sensitive-information scan | 60+ patterns (name, handle, e-mail, phone, local paths, internal names, secrets) | **0 hits in the working tree**; git history still has 2 earlier commits authored with a personal Gmail address — history rewrite planned before public release |
-| Full `cargo test` including Tauri link | needs WebKitGTK/GTK system libraries | Runs in CI `rust-check` on ubuntu-latest / macos-latest / windows-latest |
+| Sensitive-information scan | 60+ patterns (name, handle, e-mail, phone, local paths, internal names, secrets) | **0 hits in the working tree**; git history was also squashed to the single `Initial release v0.1.0` commit — no personal e-mail remains in any commit |
+| Full `cargo test` including Tauri link | needs WebKitGTK/GTK system libraries | Runs in CI `rust-check` on ubuntu-latest / macos-15-intel / windows-latest |
 | Cross-browser smoke (Chromium / Firefox / WebKit) | `scripts/browser-smoke.mjs` | CI job `browser-smoke` — see the Actions tab |
 | Real screenshots + demo GIF | `.github/workflows/screenshots.yml` | CI artifact `nohalf-bench-screenshots` |
 
@@ -130,7 +130,7 @@ Executed locally on the Linux build container for this v0.1.0 snapshot (2026-12-
 | Target | Engine | Status |
 | :--- | :--- | :--- |
 | Windows 10/11 | WebView2 (desktop) | Supported — `rust-check` CI runs on `windows-latest`; release build defined in `release.yml` |
-| macOS (Apple Silicon + Intel) | WKWebView (desktop) | Supported — universal build (`aarch64-apple-darwin` + `x86_64-apple-darwin`) defined in `release.yml`; `rust-check` runs on `macos-latest` |
+| macOS (Apple Silicon + Intel) | WKWebView (desktop) | Supported — universal build (`aarch64-apple-darwin` + `x86_64-apple-darwin`) defined in `release.yml`; `rust-check` runs on `macos-15-intel` |
 | Linux (Wayland & X11) | WebKitGTK 4.1 (desktop) | Supported — CI installs `libwebkit2gtk-4.1-dev`, `libgtk-3-dev`, `libayatana-appindicator3-dev`, `librsvg2-dev`, `patchelf` |
 | Chrome / Edge / Firefox / Safari (modern) | Standalone `ui/index.html` | Supported — `browser-smoke` CI loads the page in Chromium, Firefox and WebKit on every push |
 

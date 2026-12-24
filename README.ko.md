@@ -87,8 +87,8 @@
 | 적대적 jsdom 재감사 | 데스크톱(Tauri 스텁) + 브라우저 모드 전체 플로우 + v2 회귀(123개 단언: 악성 Import JSON XSS, 영수증 v2, WCAG 대비, 모바일 상단바, i18n) | **123 / 123 PASS**, 런타임 오류 0 |
 | 다국어 UI 점검 (jsdom) | 언어 전환 ko/en/ja/zh/es/fr/de — 제목·플레이스홀더·차트 제목·모달 | **76 / 76 PASS** |
 | CI 데이터 / Zero-Lie 불변식 | `.github/workflows/check.yml`의 Python 블록 2개를 그대로 실행 | **PASS** (기준표 34 = 17 + 17, datasets ↔ UI 동기화, catalog ↔ baselines, Zero-Lie 가드, 커뮤니티 영수증 0건) |
-| 민감정보 스캔 | 60+ 패턴(본명·핸들·이메일·전화·로컬 경로·내부 이름·시크릿) | **작업 트리 0건**; 커밋 히스토리에 개인 Gmail 작성자 과거 커밋 2건이 남아 있음 — 공개 전 히스토리 재작성 예정 |
-| Tauri 링크 포함 전체 `cargo test` | WebKitGTK/GTK 시스템 라이브러리 필요 | CI `rust-check`(ubuntu-latest / macos-latest / windows-latest)에서 실행 |
+| 민감정보 스캔 | 60+ 패턴(본명·핸들·이메일·전화·로컬 경로·내부 이름·시크릿) | **작업 트리 0건**; 커밋 히스토리도 `Initial release v0.1.0` 단일 커밋으로 정리(Squash)되어 개인 이메일이 남아 있지 않음 |
+| Tauri 링크 포함 전체 `cargo test` | WebKitGTK/GTK 시스템 라이브러리 필요 | CI `rust-check`(ubuntu-latest / macos-15-intel / windows-latest)에서 실행 |
 | 크로스 브라우저 스모크 (Chromium / Firefox / WebKit) | `scripts/browser-smoke.mjs` | CI 작업 `browser-smoke` — Actions 탭에서 결과 확인 |
 | 실물 스크린샷 + 데모 GIF | `.github/workflows/screenshots.yml` | CI 아티팩트 `nohalf-bench-screenshots` |
 
@@ -130,7 +130,7 @@
 | 대상 | 엔진 | 상태 |
 | :--- | :--- | :--- |
 | Windows 10/11 | WebView2 (데스크톱) | 지원 — `rust-check` CI가 `windows-latest`에서 실행, 릴리스 빌드는 `release.yml`에 정의 |
-| macOS (Apple Silicon + Intel) | WKWebView (데스크톱) | 지원 — 유니버설 빌드(`aarch64-apple-darwin` + `x86_64-apple-darwin`)를 `release.yml`에 정의, `rust-check`가 `macos-latest`에서 실행 |
+| macOS (Apple Silicon + Intel) | WKWebView (데스크톱) | 지원 — 유니버설 빌드(`aarch64-apple-darwin` + `x86_64-apple-darwin`)를 `release.yml`에 정의, `rust-check`가 `macos-15-intel`에서 실행 |
 | Linux (Wayland & X11) | WebKitGTK 4.1 (데스크톱) | 지원 — CI가 `libwebkit2gtk-4.1-dev`, `libgtk-3-dev`, `libayatana-appindicator3-dev`, `librsvg2-dev`, `patchelf` 설치 |
 | Chrome / Edge / Firefox / Safari (최신) | 단독 `ui/index.html` | 지원 — `browser-smoke` CI가 푸시마다 Chromium · Firefox · WebKit에서 페이지를 로드 |
 

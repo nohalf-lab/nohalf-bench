@@ -87,8 +87,8 @@
 | 对抗性 jsdom 复审 | 桌面（Tauri 桩）+ 浏览器模式完整流程 + v2 回归（123 条断言：恶意 Import JSON XSS、回执 v2、WCAG 对比度、移动端顶栏、i18n） | **123 / 123 PASS**，0 运行时错误 |
 | 多语言 UI 检查（jsdom） | 切换 ko/en/ja/zh/es/fr/de — 标题、占位符、图表标题、弹窗 | **76 / 76 PASS** |
 | CI 数据 / Zero-Lie 不变量 | 原样运行 `.github/workflows/check.yml` 的两个 Python 块 | **PASS**（基准 34 = 17 + 17、datasets ↔ UI 同步、catalog ↔ baselines、Zero-Lie 守卫、社区回执 0 条） |
-| 敏感信息扫描 | 60+ 种模式（姓名、账号、邮箱、电话、本地路径、内部名称、密钥） | **工作区 0 命中**；提交历史中仍有 2 条使用个人 Gmail 的旧提交 — 公开前将重写历史 |
-| 含 Tauri 链接的完整 `cargo test` | 需要 WebKitGTK/GTK 系统库 | 在 CI `rust-check`（ubuntu-latest / macos-latest / windows-latest）中运行 |
+| 敏感信息扫描 | 60+ 种模式（姓名、账号、邮箱、电话、本地路径、内部名称、密钥） | **工作区 0 命中**；提交历史也已整理为单个 `Initial release v0.1.0` 提交（不再保留任何个人邮箱） |
+| 含 Tauri 链接的完整 `cargo test` | 需要 WebKitGTK/GTK 系统库 | 在 CI `rust-check`（ubuntu-latest / macos-15-intel / windows-latest）中运行 |
 | 跨浏览器冒烟（Chromium / Firefox / WebKit） | `scripts/browser-smoke.mjs` | CI 作业 `browser-smoke` — 见 Actions 标签页 |
 | 真实截图 + 演示 GIF | `.github/workflows/screenshots.yml` | CI 工件 `nohalf-bench-screenshots` |
 
@@ -130,7 +130,7 @@
 | 目标 | 引擎 | 状态 |
 | :--- | :--- | :--- |
 | Windows 10/11 | WebView2（桌面） | 支持 — `rust-check` CI 在 `windows-latest` 运行，发布构建定义在 `release.yml` |
-| macOS（Apple Silicon + Intel） | WKWebView（桌面） | 支持 — `release.yml` 中定义通用二进制（`aarch64-apple-darwin` + `x86_64-apple-darwin`），`rust-check` 在 `macos-latest` 运行 |
+| macOS（Apple Silicon + Intel） | WKWebView（桌面） | 支持 — `release.yml` 中定义通用二进制（`aarch64-apple-darwin` + `x86_64-apple-darwin`），`rust-check` 在 `macos-15-intel` 运行 |
 | Linux（Wayland & X11） | WebKitGTK 4.1（桌面） | 支持 — CI 安装 `libwebkit2gtk-4.1-dev`、`libgtk-3-dev`、`libayatana-appindicator3-dev`、`librsvg2-dev`、`patchelf` |
 | Chrome / Edge / Firefox / Safari（现代版） | 独立 `ui/index.html` | 支持 — `browser-smoke` CI 在每次推送时用 Chromium、Firefox、WebKit 加载页面 |
 

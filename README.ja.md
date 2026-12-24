@@ -87,8 +87,8 @@
 | 敵対的 jsdom 再監査 | デスクトップ（Tauri スタブ）+ ブラウザモードの全フロー + v2 回帰（123 アサーション: 悪意ある Import JSON XSS、レシート v2、WCAG コントラスト、モバイル上部バー、i18n） | **123 / 123 PASS**、実行時エラー 0 |
 | 多言語 UI チェック（jsdom） | 言語切替 ko/en/ja/zh/es/fr/de — タイトル・プレースホルダー・チャートタイトル・モーダル | **76 / 76 PASS** |
 | CI データ / Zero-Lie 不変条件 | `.github/workflows/check.yml` の Python ブロック 2 つをそのまま実行 | **PASS**（基準表 34 = 17 + 17、datasets ↔ UI 同期、catalog ↔ baselines、Zero-Lie ガード、コミュニティレシート 0 件） |
-| 機密情報スキャン | 60+ パターン（氏名・ハンドル・メール・電話・ローカルパス・内部名・シークレット） | **作業ツリー 0 件**; コミット履歴には個人 Gmail 作成者の過去コミット 2 件が残存 — 公開前に履歴書き換え予定 |
-| Tauri リンクを含む完全な `cargo test` | WebKitGTK/GTK のシステムライブラリが必要 | CI `rust-check`（ubuntu-latest / macos-latest / windows-latest）で実行 |
+| 機密情報スキャン | 60+ パターン（氏名・ハンドル・メール・電話・ローカルパス・内部名・シークレット） | **作業ツリー 0 件**; コミット履歴も `Initial release v0.1.0` の単一コミットに整理済み（個人メールは残存しない） |
+| Tauri リンクを含む完全な `cargo test` | WebKitGTK/GTK のシステムライブラリが必要 | CI `rust-check`（ubuntu-latest / macos-15-intel / windows-latest）で実行 |
 | クロスブラウザ スモーク（Chromium / Firefox / WebKit） | `scripts/browser-smoke.mjs` | CI ジョブ `browser-smoke` — Actions タブで確認 |
 | 実スクリーンショット + デモ GIF | `.github/workflows/screenshots.yml` | CI アーティファクト `nohalf-bench-screenshots` |
 
@@ -130,7 +130,7 @@
 | 対象 | エンジン | 状態 |
 | :--- | :--- | :--- |
 | Windows 10/11 | WebView2（デスクトップ） | 対応 — `rust-check` CI が `windows-latest` で実行、リリースビルドは `release.yml` に定義 |
-| macOS（Apple Silicon + Intel） | WKWebView（デスクトップ） | 対応 — ユニバーサルビルド（`aarch64-apple-darwin` + `x86_64-apple-darwin`）を `release.yml` に定義、`rust-check` は `macos-latest` で実行 |
+| macOS（Apple Silicon + Intel） | WKWebView（デスクトップ） | 対応 — ユニバーサルビルド（`aarch64-apple-darwin` + `x86_64-apple-darwin`）を `release.yml` に定義、`rust-check` は `macos-15-intel` で実行 |
 | Linux（Wayland & X11） | WebKitGTK 4.1（デスクトップ） | 対応 — CI が `libwebkit2gtk-4.1-dev`, `libgtk-3-dev`, `libayatana-appindicator3-dev`, `librsvg2-dev`, `patchelf` をインストール |
 | Chrome / Edge / Firefox / Safari（最新） | 単体 `ui/index.html` | 対応 — `browser-smoke` CI がプッシュごとに Chromium・Firefox・WebKit で読み込みを確認 |
 

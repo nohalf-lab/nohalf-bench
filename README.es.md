@@ -87,8 +87,8 @@ Resultados ejecutados realmente en el contenedor de compilación Linux para esta
 | Reauditoría adversaria jsdom | flujo completo de escritorio (stub Tauri) + modo navegador + regresiones v2 (123 aserciones: XSS por Import JSON malicioso, recibo v2, contraste WCAG, barra superior móvil, i18n) | **123 / 123 PASS**, 0 errores de ejecución |
 | Comprobación multilingüe (jsdom) | cambio de idioma ko/en/ja/zh/es/fr/de — títulos, placeholders, gráfico, modales | **76 / 76 PASS** |
 | Invariantes de datos CI / Zero-Lie | ejecución literal de los dos bloques Python de `.github/workflows/check.yml` | **PASS** (34 = 17 + 17 referencias; datasets ↔ UI; catálogo ↔ baselines; guardas Zero-Lie; 0 recibos comunitarios) |
-| Escaneo de información sensible | más de 60 patrones (nombre, usuario, correo, teléfono, rutas locales, nombres internos, secretos) | **0 coincidencias en el árbol de trabajo**; el historial de git aún contiene 2 commits antiguos con un Gmail personal — reescritura del historial prevista antes de publicar |
-| `cargo test` completo con enlace Tauri | requiere librerías del sistema WebKitGTK/GTK | Se ejecuta en CI `rust-check` (ubuntu-latest / macos-latest / windows-latest) |
+| Escaneo de información sensible | más de 60 patrones (nombre, usuario, correo, teléfono, rutas locales, nombres internos, secretos) | **0 coincidencias en el árbol de trabajo**; el historial de git también se redujo a un único commit `Initial release v0.1.0` (ya no queda ningún correo personal) |
+| `cargo test` completo con enlace Tauri | requiere librerías del sistema WebKitGTK/GTK | Se ejecuta en CI `rust-check` (ubuntu-latest / macos-15-intel / windows-latest) |
 | Prueba cruzada de navegadores (Chromium / Firefox / WebKit) | `scripts/browser-smoke.mjs` | Trabajo CI `browser-smoke` — ver la pestaña Actions |
 | Capturas reales + GIF de demo | `.github/workflows/screenshots.yml` | Artefacto CI `nohalf-bench-screenshots` |
 
@@ -130,7 +130,7 @@ Resultados ejecutados realmente en el contenedor de compilación Linux para esta
 | Destino | Motor | Estado |
 | :--- | :--- | :--- |
 | Windows 10/11 | WebView2 (escritorio) | Compatible — CI `rust-check` se ejecuta en `windows-latest`; build de release definido en `release.yml` |
-| macOS (Apple Silicon + Intel) | WKWebView (escritorio) | Compatible — build universal (`aarch64-apple-darwin` + `x86_64-apple-darwin`) definido en `release.yml`; `rust-check` en `macos-latest` |
+| macOS (Apple Silicon + Intel) | WKWebView (escritorio) | Compatible — build universal (`aarch64-apple-darwin` + `x86_64-apple-darwin`) definido en `release.yml`; `rust-check` en `macos-15-intel` |
 | Linux (Wayland y X11) | WebKitGTK 4.1 (escritorio) | Compatible — CI instala `libwebkit2gtk-4.1-dev`, `libgtk-3-dev`, `libayatana-appindicator3-dev`, `librsvg2-dev`, `patchelf` |
 | Chrome / Edge / Firefox / Safari (modernos) | `ui/index.html` independiente | Compatible — CI `browser-smoke` carga la página en Chromium, Firefox y WebKit en cada push |
 
